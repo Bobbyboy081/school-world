@@ -55,7 +55,7 @@ let muted = false;
 let chatOpen = false;
 
 const socket = window.io();
-setupLofi($('#lofi'));
+const lofi = setupLofi($('#lofi'));
 const campusNav = $('#campus-nav');
 campusLandmarks.forEach((entry,i)=>campusNav.add(new Option(entry.label, String(i))));
 campusNav.addEventListener('change', () => {
@@ -277,6 +277,8 @@ profileForm.addEventListener('submit', event => {
     emit('appearance', appearance);
   } else {
     entered = true;
+    // Submitting "เข้าโรงเรียน" is a user gesture, so the music may start here.
+    lofi?.start({ auto: true });
     dress.disabled = false;
     connection.hidden = false;
     join();
@@ -293,6 +295,7 @@ document.addEventListener('keydown', unlockAudio);
 $('#sound').addEventListener('click', event => {
   muted = !muted;
   setMuted(muted);
+  lofi?.setMuted(muted);
   event.currentTarget.setAttribute('aria-pressed', muted);
   event.currentTarget.replaceChildren(muted ? '♪ ' : '♫ ', Object.assign(document.createElement('span'), {
     textContent: muted ? 'เปิดเสียง' : 'ปิดเสียง'

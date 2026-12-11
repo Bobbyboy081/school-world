@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffaf3">
+  <title>SchoolWorld · โรงเรียนออนไลน์</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand"><span class="crest" aria-hidden="true">✿</span><div><h1>SchoolWorld</h1><p>โรงเรียนออนไลน์</p></div></div>
+    <div class="header-actions">
+      <button id="proximity-voice" hidden class="button quiet" aria-pressed="false" disabled>🎙 เปิดคุยใกล้</button>
+      <button id="sound" class="button quiet" aria-pressed="false">♫ <span>ปิดเสียง</span></button>
+      <button id="classroom-chat" type="button" class="button quiet" hidden>เปิดแชตนักเรียน</button>
+      <button id="dress" class="button primary" disabled>✦ แต่งตัว</button>
+    </div>
+  </header>
+  <main>
+    <section id="play" aria-label="แผนที่โรงเรียน">
+      <canvas id="world" aria-label="โลกของโรงเรียน ใช้ปุ่มลูกศรหรือแตะเพื่อเดิน" tabindex="0"></canvas>
+      <div class="map-top"><div class="pill"><i></i> <span id="location">ลานโรงเรียน</span></div><div id="connection" role="status" hidden>กำลังเชื่อมต่อใหม่...</div></div>
+      <div class="campus-tools">
+        <select id="campus-nav" aria-label="เส้นทางแคมปัส"><option value="">🗺 ไปที่…</option></select>
+        <button id="lofi" type="button" aria-pressed="false">♫ Lo-fi</button>
+      </div>
+      <div id="voice-status" role="status" hidden></div>
+      <button id="interact" class="button station" hidden></button>
+      <div id="pad" aria-label="ปุ่มเดิน">
+        <button data-key="ArrowUp" aria-label="ขึ้น">↑</button><button data-key="ArrowLeft" aria-label="ซ้าย">←</button>
+        <button data-key="ArrowDown" aria-label="ลง">↓</button><button data-key="ArrowRight" aria-label="ขวา">→</button>
+      </div>
+      <div id="avatar-actions" aria-label="ท่าทางตัวละคร"></div>
+      <div class="controls"><kbd>W A S D</kbd> <span>เดินหรือคลิกที่พื้น</span></div>
+    </section>
+    <aside class="sidebar" aria-label="เพื่อนและแชต">
+      <details id="online" open>
+        <summary><span>เพื่อนในโรงเรียน</span><span class="count" id="count">0</span></summary>
+        <ul id="roster"></ul>
+      </details>
+      <section class="chat">
+        <div class="chat-top"><h2>คุยกับเพื่อน</h2><button id="toggle-chat" aria-expanded="true" aria-controls="chat-body">ย่อแชต</button></div>
+        <div id="chat-body">
+          <div id="messages" role="log" aria-label="ข้อความแชต"><p class="system">🌼 ยินดีต้อนรับสู่โรงเรียนออนไลน์!</p></div>
+          <form id="chat-form"><input id="message" aria-label="ข้อความ" placeholder="พิมพ์ข้อความ…" maxlength="200" autocomplete="off"><button class="button primary" aria-label="ส่งข้อความ">ส่ง</button></form>
+        </div>
+      </section>
+      <div class="emotes" id="emotes" aria-label="แสดงอารมณ์"></div>
+    </aside>
+  </main>
+  <dialog id="closet" aria-labelledby="closet-title">
+    <form id="profile-form">
+      <div class="dialog-heading"><div><h2 id="closet-title">แต่งตัวไปโรงเรียน</h2><p>เลือกชุดแล้วไปเจอเพื่อนกัน!</p></div><button type="button" class="close" id="close-closet" aria-label="ปิด" hidden>×</button></div>
+      <div class="creator">
+        <div class="preview"><span aria-hidden="true">✦</span><canvas id="preview" width="240" height="216" aria-label="ตัวอย่างตัวละคร"></canvas><span aria-hidden="true">✧</span></div>
+        <div class="fields"><label class="full">ชื่อเล่น<input name="name" placeholder="เพื่อนใหม่" maxlength="16" autocomplete="off"></label><div id="choices"></div></div>
+      </div>
+      <button class="button primary submit" id="save-profile">เข้าโรงเรียน <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+  <dialog id="activity" aria-labelledby="activity-title">
+    <div class="dialog-heading"><h2 id="activity-title"></h2><button type="button" class="close" id="close-activity" aria-label="ปิด">×</button></div>
+    <div id="activity-content"></div>
+  </dialog>
+</body>
+</html>

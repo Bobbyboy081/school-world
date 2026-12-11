@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: school-world
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TEACHER_CODE
+        generateValue: true
